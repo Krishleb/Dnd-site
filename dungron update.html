@@ -20,15 +20,11 @@
             input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; }
             .lbl { display:block; color:var(--bright); font-size:8px; font-weight:700; letter-spacing:.02em; line-height:1.15; text-transform:uppercase; }
             .inp { width:100%; padding:4px 5px; border:0; border-bottom:1px solid #46464a; background:var(--field); color:var(--bright); font-size:11px; }
-            .center { text-align:center; }
-
             /* панель */
             .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:100%; max-width:864px; margin:16px auto 10px; }
             .tbtn { padding:6px 10px; border:1px solid #38383b; border-radius:4px; background:#212123; color:#bdbdbf; font-size:11px; line-height:1.2; }
             .tbtn:hover { background:#29292c; color:#fff; }
-            .seg { display:flex; overflow:hidden; border:1px solid #38383b; border-radius:4px; }
-            .seg button { padding:6px 10px; border:0; background:transparent; }
-            .seg button.active { background:#363639; color:#fff; }
+            .year { display:inline-flex; align-items:center; padding:6px 10px; border:1px solid #38383b; border-radius:4px; background:#363639; color:#fff; font-size:13px; line-height:1.35; }
             #saveHint { margin-left:auto; color:#85858a; font-size:10px; }
 
             /* страницы и блоки */
@@ -72,7 +68,7 @@
             .vitality select { display:block; width:100%; height:23px; padding:0 2px; border:0; background:var(--field); color:var(--bright); font-size:11px; text-align:center; }
             .death-row { display:flex; align-items:center; justify-content:center; gap:3px; margin:7px 0 5px; }
             .death-row .lbl { width:33px; color:#b7b7bb; font-size:6px; white-space:nowrap; }
-            .diamond { width:9px; height:9px; margin:3px; border:1px solid #89898e; border-radius:0; background:transparent; transform:rotate(45deg); appearance:none; -webkit-appearance:none; }
+            .diamond { width:9px; height:9px; border:1px solid #89898e; border-radius:0; background:transparent; transform:rotate(45deg); appearance:none; -webkit-appearance:none; }
             .diamond:checked { background:#bdbdc4; }
 
             /* логотип */
@@ -98,6 +94,7 @@
             .ab-labels .lbl { color:#a7a7ab; font-size:6px; }
             .skill-row { display:flex; align-items:center; gap:4px; min-height:22px; padding:2px 0; border-top:1px solid var(--soft); color:#ceced1; font-size:9.5px; line-height:1.08; text-align:left; }
             .skill-row input { width:11px; height:11px; flex:none; }
+            .skill-row input.expertise { outline:2px solid var(--accent); outline-offset:1px; border-radius:2px; }
             .skill-row .b { width:21px; flex:none; color:var(--bright); font-weight:700; }
             .skill-row .nm { flex:1; min-width:0; overflow-wrap:anywhere; }
             .skill-row.save { font-weight:700; }
@@ -171,7 +168,7 @@
             @media (max-width:900px) {
                 body { padding:0 8px 96px; font-size:14px; }
                 .toolbar { margin:10px 0 8px; gap:6px; }
-                .tbtn, .seg button { padding:8px 12px; font-size:13px; }
+                .tbtn, .year { padding:8px 12px; font-size:13px; }
                 #saveHint { font-size:11px; }
 
                 .sheet { padding:8px 6px 12px; margin-bottom:16px; }
@@ -200,7 +197,7 @@
                 .vitality select { height:40px; font-size:14px; }
                 .death-row { gap:6px; margin:8px 0; }
                 .death-row .lbl { width:49px; font-size:9px; }
-                .diamond { width:18px; height:18px; margin:4px; }
+                .diamond { width:18px; height:18px; }
 
                 /* страницы в одну колонку */
                 .page1-main { grid-template-columns:1fr; gap:10px; }
@@ -303,13 +300,13 @@
         <div class="toolbar">
             <button class="tbtn" onclick="toast('Конструктор в этой версии не реализован')">Конструктор персонажа</button>
             <button class="tbtn" onclick="editEffects()">Эффекты</button>
-            <div class="seg"><button class="active">2024</button></div>
+            <span class="year">2024</span>
             <button class="tbtn" onclick="toast('Онлайн-комната доступна только на сайте LSS')">Комната</button>
             <button class="tbtn" onclick="share()">Поделиться</button>
             <button class="tbtn" onclick="settings()">Настройки</button>
             <span id="saveHint">Сохранено</span>
         </div>
-        <main id="book">
+        <main>
             <!-- Страница 1 -->
             <section class="sheet">
                 <div class="sheet-top">
@@ -509,15 +506,15 @@
                                 <tbody>
                                     <tr>
                                         <td>Всего</td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot1"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot2"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot3"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot4"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot5"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot6"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot7"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot8"></td>
-                                        <td><input class="inp center" type="number" min="0" data-k="slot9"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot1"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot2"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot3"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot4"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot5"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot6"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot7"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot8"></td>
+                                        <td><input class="inp" type="number" min="0" data-k="slot9"></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -654,6 +651,10 @@
                 el('notes3').innerHTML = `<div class="col">${[1,2,3].map(i => noteBlock('n' + i, 'Заметки')).join('')}</div><div class="col">${[4,5,6].map(i => noteBlock('n' + i, 'Заметки')).join('')}</div>`;
             }
 
+            function skillBonus(box, pb) {
+                return box.checked ? pb * (box.classList.contains('expertise') ? 2 : 1) : 0;
+            }
+
             function recalc() {
                 const pb = parseInt(el('profInput').value) || 2;
                 AB.forEach(a => {
@@ -662,12 +663,13 @@
                     $('[data-k="ab-' + a.id + '"]').closest('.ability').querySelector('.mod').textContent = fmt(m);
                     $('[data-b-save="' + a.id + '"]').textContent = fmt(m + ($('[data-k="save-' + a.id + '"]').checked ? pb : 0));
                     a.skills.forEach(s => {
-                        const checked = $('[data-k="sk-' + a.id + '-' + s + '"]').checked;
-                        $('[data-b-skill="' + a.id + '-' + s + '"]').textContent = fmt(m + (checked ? pb : 0));
+                        const box = $('[data-k="sk-' + a.id + '-' + s + '"]');
+                        $('[data-b-skill="' + a.id + '-' + s + '"]').textContent = fmt(m + skillBonus(box, pb));
                     });
                 });
                 const wisMod = Math.floor(((parseInt($('[data-k="ab-wis"]').value) || 10) - 10) / 2);
-                el('passive').value = 10 + wisMod + ($('[data-k="sk-wis-Восприятие"]').checked ? pb : 0);
+                const perception = $('[data-k="sk-wis-Восприятие"]');
+                el('passive').value = 10 + wisMod + skillBonus(perception, pb);
                 const ability = el('spellability').value;
                 if (ability) {
                     const m = Math.floor(((parseInt($('[data-k="ab-' + ability + '"]').value) || 10) - 10) / 2);
@@ -687,7 +689,7 @@
             function save() {
                 const data = {};
                 document.querySelectorAll('[data-k]').forEach(e => {
-                    data[e.dataset.k] = e.type === 'checkbox' ? e.checked : e.value;
+                    data[e.dataset.k] = e.type === 'checkbox' ? (e.classList.contains('expertise') ? 2 : e.checked) : e.value;
                 });
                 safeSet(KEY, JSON.stringify(data));
                 el('saveHint').textContent = 'Сохранено';
@@ -699,8 +701,10 @@
                 document.querySelectorAll('[data-k]').forEach(e => {
                     const key = e.dataset.k;
                     if (!(key in data)) return;
-                    if (e.type === 'checkbox') e.checked = !!data[key];
-                    else e.value = data[key];
+                    if (e.type === 'checkbox') {
+                        e.checked = !!data[key];
+                        e.classList.toggle('expertise', data[key] === 2);
+                    } else e.value = data[key];
                 });
                 recalc();
             }
@@ -739,6 +743,19 @@
 
             document.addEventListener('input', () => { recalc(); save(); });
             document.addEventListener('change', () => { recalc(); save(); });
+            document.addEventListener('click', e => {
+                const box = e.target.closest('input[type=checkbox][data-k^="sk-"]');
+                if (!box) return;
+                if (box.classList.contains('expertise')) {
+                    if (!box.checked) box.classList.remove('expertise');
+                } else if (!box.checked) {
+                    e.preventDefault();
+                    box.checked = true;
+                    box.classList.add('expertise');
+                }
+                recalc();
+                save();
+            });
             el('shieldCb').addEventListener('change', () => {
                 const ac = el('acInput');
                 ac.value = Math.max(0, (parseInt(ac.value) || 0) + (el('shieldCb').checked ? 2 : -2));
