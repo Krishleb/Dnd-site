@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
     <head>
-<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="theme-color" content="#181818">
@@ -82,7 +81,7 @@
             .logo-strip::before { left:0; }
             .logo-strip::after { right:0; }
 
-            /* страница 1 */
+            /* страничка 1 */
             .page1-main { display:grid; grid-template-columns:310px minmax(0,1fr); gap:12px; align-items:stretch; }
             .abilities-cols { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:8px; }
             .ab-col { display:flex; flex-direction:column; gap:8px; min-width:0; }
@@ -139,7 +138,7 @@
             #spellTable th:nth-child(1) { width:28px; } #spellTable th:nth-child(2) { width:27%; } #spellTable th:nth-child(3) { width:16%; } #spellTable th:nth-child(4) { width:14%; } #spellTable th:nth-child(5), #spellTable th:nth-child(6), #spellTable th:nth-child(7) { width:26px; }
             .slots th { text-align:center; } .slots td:first-child { color:var(--bright); font-weight:700; font-size:10px; padding-left:2px; } .slots td { height:24px; }
 
-            /* страницы 2-3 */
+            /* странички 2-3 */
             .sheet.page2 { display:grid; grid-template-columns:310px minmax(0,1fr); gap:12px; }
             .sheet.page2 > .col, .notes-grid .col { min-height:1020px; }
             .notes-grid { display:grid; gap:12px; }
@@ -148,7 +147,7 @@
             .avatar-box { display:flex; flex:1 1 auto; align-items:center; justify-content:center; min-height:250px; margin-top:8px; border:1px dashed #55555a; background:#202022; color:#8d8d92; font-size:11px; text-align:center; }
             .col > .textblock textarea { min-height:50px; }
 
-            /* страница 4 */
+            /* страничка 4 */
             .sheet.page4 { display:grid; grid-template-columns:560px minmax(0,1fr); gap:12px; }
             .sheet.page4 .col { gap:10px; }
             .spell-info { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; text-align:center; }
@@ -219,7 +218,6 @@
                 .portrait { flex:0 0 auto; }
                 .avatar-box { min-height:200px; }
 
-                /* все поля — 16px, чтобы iOS не зумил при фокусе */
                 .sheet input:not([type=checkbox]),
                 .sheet textarea,
                 .sheet select { font-size:16px; }
@@ -292,7 +290,7 @@
                 .logo-strip { font-size:16px; padding:6px 0; }
             }
 
-            /* печать */
+            
             @media print {
                 @page { size:A4; margin:8mm; }
                 :root { color-scheme:light; }
@@ -319,7 +317,8 @@
             <span id="saveHint">Сохранено</span>
         </div>
         <main id="book">
-            <!-- СТРАНИЦА 1 -->
+            
+            <!-- Страничка 1 -->
             <section class="sheet">
                 <div class="sheet-top">
                     <div class="blk main-info">
@@ -454,7 +453,10 @@
                     </div>
                 </div>
             </section>
-            <!-- СТРАНИЦА 2 -->
+            
+            
+            
+            <!-- страничка 2 -->
             <section class="sheet page2">
                 <div class="col" id="p2l">
                     <div class="blk portrait">
@@ -464,11 +466,15 @@
                 </div>
                 <div class="col" id="p2r"></div>
             </section>
-            <!-- СТРАНИЦА 3 -->
+            
+            
+            <!-- страни чка 3 -->
             <section class="sheet">
                 <div class="notes-grid notes3" id="notes3"></div>
             </section>
-            <!-- СТРАНИЦА 4 -->
+            
+            
+            <!-- страничка 4 -->
             <section class="sheet page4">
                 <div class="col">
                     <div class="blk">
