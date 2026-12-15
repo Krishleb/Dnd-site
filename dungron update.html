@@ -81,7 +81,7 @@
             .logo-strip::before { left:0; }
             .logo-strip::after { right:0; }
 
-            /* страничка 1 */
+            /* страница 1 */
             .page1-main { display:grid; grid-template-columns:310px minmax(0,1fr); gap:12px; align-items:stretch; }
             .abilities-cols { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:8px; }
             .ab-col { display:flex; flex-direction:column; gap:8px; min-width:0; }
@@ -118,12 +118,10 @@
             .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
             .two-col .textblock, .col > .textblock { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; }
             .two-col textarea { min-height:150px; }
-            .col > .textblock textarea { flex:1 1 auto; min-height:0; }
+            .col > .textblock textarea { flex:1 1 auto; min-height:50px; }
             .feature-box { flex:1 1 auto; min-height:220px; }
-            .feature-box textarea { min-height:190px; }
 
             /* таблицы */
-            .tbl-scroll { -webkit-overflow-scrolling:touch; }
             .tbl { width:100%; border-collapse:collapse; table-layout:fixed; }
             .tbl th { padding:3px 4px; border-bottom:1px solid var(--line); color:var(--muted); font-size:7.5px; font-weight:600; line-height:1.08; text-align:left; }
             .tbl td { height:26px; padding:0; border-bottom:1px solid var(--soft); }
@@ -138,18 +136,15 @@
             #spellTable th:nth-child(1) { width:28px; } #spellTable th:nth-child(2) { width:27%; } #spellTable th:nth-child(3) { width:16%; } #spellTable th:nth-child(4) { width:14%; } #spellTable th:nth-child(5), #spellTable th:nth-child(6), #spellTable th:nth-child(7) { width:26px; }
             .slots th { text-align:center; } .slots td:first-child { color:var(--bright); font-weight:700; font-size:10px; padding-left:2px; } .slots td { height:24px; }
 
-            /* странички 2-3 */
+            /* страницы 2-3 */
             .sheet.page2 { display:grid; grid-template-columns:310px minmax(0,1fr); gap:12px; }
             .sheet.page2 > .col, .notes-grid .col { min-height:1020px; }
             .notes-grid { display:grid; gap:12px; }
             .notes3 { grid-template-columns:1.6fr 1fr; }
             .portrait { display:flex; flex:0 0 380px; flex-direction:column; }
             .avatar-box { display:flex; flex:1 1 auto; align-items:center; justify-content:center; min-height:250px; margin-top:8px; border:1px dashed #55555a; background:#202022; color:#8d8d92; font-size:11px; text-align:center; }
-            .col > .textblock textarea { min-height:50px; }
-
-            /* страничка 4 */
+            /* страница 4 */
             .sheet.page4 { display:grid; grid-template-columns:560px minmax(0,1fr); gap:12px; }
-            .sheet.page4 .col { gap:10px; }
             .spell-info { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; text-align:center; }
             .spell-info .v { min-height:24px; color:var(--bright); font-size:18px; font-weight:700; line-height:1.1; }
             .spell-info .lbl { margin-top:2px; font-size:6.8px; }
@@ -226,7 +221,6 @@
                 .textblock > .lbl { font-size:11px; margin-bottom:6px; }
                 .col > .textblock textarea { min-height:90px; }
                 .feature-box { min-height:180px; }
-                .feature-box textarea { min-height:160px; }
                 .two-col textarea { min-height:120px; }
                 .profs textarea { min-height:110px; }
 
@@ -238,7 +232,6 @@
                 .prof-item input { width:18px; height:18px; }
 
                 /* характеристики */
-                .abilities-cols { gap:8px; }
                 .ability { padding:10px 8px 8px; }
                 .ability > .lbl { font-size:11px; margin-bottom:4px; }
                 .mod { width:48px; height:48px; font-size:21px; }
@@ -310,14 +303,14 @@
         <div class="toolbar">
             <button class="tbtn" onclick="toast('Конструктор в этой версии не реализован')">Конструктор персонажа</button>
             <button class="tbtn" onclick="editEffects()">Эффекты</button>
-            <div class="seg"><button class="active" onclick="seg(this)">2024</button></div>
+            <div class="seg"><button class="active">2024</button></div>
             <button class="tbtn" onclick="toast('Онлайн-комната доступна только на сайте LSS')">Комната</button>
             <button class="tbtn" onclick="share()">Поделиться</button>
             <button class="tbtn" onclick="settings()">Настройки</button>
             <span id="saveHint">Сохранено</span>
         </div>
         <main id="book">
-            <!-- Страничка 1 -->
+            <!-- Страница 1 -->
             <section class="sheet">
                 <div class="sheet-top">
                     <div class="blk main-info">
@@ -452,7 +445,7 @@
                     </div>
                 </div>
             </section>
-            <!-- страничка 2 -->
+            <!-- Страница 2 -->
             <section class="sheet page2">
                 <div class="col" id="p2l">
                     <div class="blk portrait">
@@ -462,11 +455,11 @@
                 </div>
                 <div class="col" id="p2r"></div>
             </section>
-            <!-- страни чка 3 -->
+            <!-- Страница 3 -->
             <section class="sheet">
                 <div class="notes-grid notes3" id="notes3"></div>
             </section>
-            <!-- страничка 4 -->
+            <!-- Страница 4 -->
             <section class="sheet page4">
                 <div class="col">
                     <div class="blk">
@@ -497,7 +490,7 @@
                     </div>
                     <div class="blk">
                         <span class="lbl">Ячейки заклинаний</span>
-                        <div class="tbl-scroll slots-wrap" style="margin-top:6px">
+                        <div class="tbl-scroll" style="margin-top:6px">
                             <table class="tbl slots">
                                 <thead>
                                     <tr>
@@ -532,7 +525,7 @@
                     </div>
                     <div class="blk">
                         <span class="lbl">Заговоры и подготовленные заклинания</span>
-                        <div class="tbl-scroll spells-wrap" style="margin-top:6px">
+                        <div class="tbl-scroll" style="margin-top:6px">
                             <table class="tbl" id="spellTable">
                                 <thead>
                                     <tr>
@@ -726,11 +719,6 @@
                 const r = Math.floor(Math.random() * 20) + 1;
                 const m = Math.floor((score - 10) / 2);
                 toast('d20: ' + r + ' ' + fmt(m) + ' = ' + (r + m) + ' · ' + AB.find(a => a.id === id).n);
-            }
-
-            function seg(btn) {
-                btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
             }
 
             function editEffects() {
