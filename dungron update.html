@@ -100,6 +100,8 @@
             .skill-row.save { font-weight:700; }
             .exh { padding:7px 5px; text-align:center; }
             .exh > .lbl { font-size:8px; }
+            .exh.dead { border-color:#b45b54; }
+            .exh.dead > .lbl { color:#ff9e92; }
             .exh-row { display:flex; justify-content:center; gap:6px; margin-top:4px; }
             .exh-row input { width:13px; height:13px; }
             .profs { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; }
@@ -164,6 +166,56 @@
             .pdf-btn:hover { background:#6d59e2; }
             .toast { position:fixed; bottom:24px; left:50%; z-index:25; max-width:90vw; padding:9px 14px; border:1px solid #4c4c51; border-radius:5px; background:#27272b; color:#f0f0f1; font-size:11px; text-align:center; opacity:0; pointer-events:none; transform:translate(-50%,15px); transition:.18s; }
             .toast.show { opacity:1; transform:translate(-50%,0); }
+
+            .dice-dialog { width:min(640px,calc(100vw - 24px)); margin:auto; padding:0; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--text); }
+            .dice-dialog::backdrop { background:rgba(0,0,0,.62); }
+            .dice-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--line); }
+            .dice-head h2 { margin:0; color:var(--bright); font-size:18px; }
+            .dice-close { padding:0 4px; border:0; background:none; color:var(--muted); font-size:22px; line-height:1; }
+            .dice-body { display:flex; flex-direction:column; gap:14px; max-height:calc(100vh - 110px); padding:14px 16px 16px; overflow-y:auto; }
+            .dice-label { display:block; margin-bottom:5px; color:var(--bright); font-size:9px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; }
+            .dice-buttons { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+            .dice-buttons button { padding:12px 4px; border:1px solid #4a4a4f; border-radius:4px; background:var(--field); color:var(--bright); font-size:15px; font-weight:700; }
+            .dice-buttons button:hover { border-color:var(--accent); }
+            .dice-last { display:flex; align-items:center; justify-content:center; min-height:48px; margin-top:8px; gap:6px; border:1px solid var(--soft); border-radius:4px; background:var(--panel); color:var(--bright); font-size:15px; }
+            .dice-last b { font-size:24px; }
+            .dice-manual { display:grid; grid-template-columns:90px 110px minmax(0,1fr) auto; align-items:end; gap:8px; }
+            .dice-manual select,.dice-manual input { width:100%; padding:7px 8px; border-bottom:1px solid #46464a; background:var(--field); color:var(--bright); font-size:11px; }
+            .dice-manual .tbtn { padding:8px 12px; font-size:12px; }
+            .dice-log-head { display:flex; align-items:center; justify-content:space-between; }
+            .dice-log-head .dice-label { margin-bottom:0; }
+            .dice-log-head .tbtn { padding:4px 8px; font-size:10px; }
+            .dice-log { max-height:220px; margin-top:4px; overflow-y:auto; border-top:1px solid var(--soft); }
+            .dice-entry { display:grid; grid-template-columns:42px 56px minmax(0,1fr); align-items:center; gap:8px; padding:5px 4px; border-bottom:1px solid var(--soft); font-size:11px; }
+            .dice-entry:last-child { border-bottom:0; }
+            .dice-entry b { color:var(--bright); }
+            .dice-time { color:var(--muted); font-size:10px; }
+            .dice-kind { color:var(--accent); font-size:9px; font-weight:700; text-transform:uppercase; }
+            .dice-kind.irl { color:#e4c26a; }
+            .dice-empty { padding:9px 4px; color:var(--muted); font-size:11px; }
+
+            .task-dialog { width:min(760px,calc(100vw - 24px)); margin:auto; padding:0; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--text); }
+            .task-dialog::backdrop { background:rgba(0,0,0,.62); }
+            .task-body { max-height:calc(100vh - 110px); padding:14px 16px 16px; overflow-y:auto; }
+            .task-lists { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+            .task-panel { display:flex; flex-direction:column; min-width:0; padding:10px; border:1px solid var(--line); border-radius:4px; background:var(--panel); }
+            .task-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+            .task-title h3 { margin:0; color:var(--bright); font-size:13px; }
+            .task-count { color:var(--muted); font-size:9px; }
+            .task-list { display:flex; flex-direction:column; gap:4px; min-height:96px; max-height:260px; margin:10px 0; overflow-y:auto; }
+            .task-item { display:flex; align-items:center; gap:6px; padding:5px 6px; border:1px solid var(--soft); border-radius:3px; background:var(--field); font-size:11px; }
+            .task-item label { display:flex; align-items:center; flex:1; gap:7px; min-width:0; cursor:pointer; }
+            .task-item label span { overflow-wrap:anywhere; }
+            .task-item input { flex:none; }
+            .task-item.done label span { color:var(--muted); text-decoration:line-through; }
+            .task-del { flex:none; padding:0 2px; border:0; background:none; color:var(--muted); font-size:16px; line-height:1; }
+            .task-del:hover { color:#ff9e92; }
+            .task-add { display:flex; gap:6px; margin-top:auto; }
+            .task-add input { flex:1; min-width:0; padding:7px 8px; border-bottom:1px solid #46464a; background:var(--field); color:var(--bright); font-size:11px; }
+            .task-add .tbtn { flex:none; padding:7px 10px; font-size:11px; }
+            .task-clear { align-self:flex-start; margin-top:8px; padding:3px 0; border:0; background:none; color:var(--muted); font-size:9px; text-decoration:underline; }
+            .task-clear:hover { color:var(--bright); }
+            .task-empty { padding:8px 2px; color:var(--muted); font-size:10px; }
 
             @media (max-width:900px) {
                 body { padding:0 8px 96px; font-size:14px; }
@@ -278,6 +330,10 @@
                 .vitality > div { padding:8px 6px; border-left:0; }
                 .vitality > div + div { border-top:1px solid var(--soft); }
                 .logo-strip { font-size:16px; padding:6px 0; }
+                .dice-buttons { grid-template-columns:repeat(4,1fr); }
+                .dice-manual { grid-template-columns:1fr 1fr; }
+                .dice-manual label:nth-child(3), .dice-manual .tbtn { grid-column:1 / -1; }
+                .task-lists { grid-template-columns:1fr; }
             }
 
 
@@ -285,7 +341,7 @@
                 @page { size:A4; margin:8mm; }
                 :root { color-scheme:light; }
                 body { min-width:0; padding:0; background:#fff; }
-                .toolbar,.pdf-btn,.toast { display:none !important; }
+                .toolbar,.pdf-btn,.toast,.dice-dialog,.task-dialog { display:none !important; }
                 .sheet { zoom:.8; margin:0; border:0; border-radius:0; box-shadow:none; page-break-after:always; background:#fff !important; }
                 .sheet:last-of-type { page-break-after:auto; }
                 .sheet,.sheet * { color:#111 !important; border-color:#999 !important; }
@@ -300,6 +356,8 @@
         <div class="toolbar">
             <button class="tbtn" onclick="toast('Конструктор в этой версии не реализован')">Конструктор персонажа</button>
             <button class="tbtn" onclick="editEffects()">Эффекты</button>
+            <button class="tbtn" onclick="openDice()">Кубы</button>
+            <button class="tbtn" onclick="openTasks()">Тасклисты</button>
             <span class="year">2024</span>
             <button class="tbtn" onclick="toast('Онлайн-комната доступна только на сайте LSS')">Комната</button>
             <button class="tbtn" onclick="share()">Поделиться</button>
@@ -603,8 +661,75 @@
         </main>
         <button class="pdf-btn" onclick="window.print()" title="Скачать PDF">PDF</button>
         <div class="toast" id="toast"></div>
+        <dialog class="dice-dialog" id="diceDialog">
+            <div class="dice-head">
+                <h2>Кубы</h2>
+                <button class="dice-close" type="button" onclick="closeDice()" aria-label="Закрыть">×</button>
+            </div>
+            <div class="dice-body">
+                <div>
+                    <span class="dice-label">Бросить куб</span>
+                    <div class="dice-buttons">
+                        <button type="button" onclick="rollFromTab(4)">d4</button>
+                        <button type="button" onclick="rollFromTab(6)">d6</button>
+                        <button type="button" onclick="rollFromTab(8)">d8</button>
+                        <button type="button" onclick="rollFromTab(10)">d10</button>
+                        <button type="button" onclick="rollFromTab(12)">d12</button>
+                        <button type="button" onclick="rollFromTab(20)">d20</button>
+                        <button type="button" onclick="rollFromTab(100)">d100</button>
+                    </div>
+                    <div class="dice-last" id="diceLast">—</div>
+                </div>
+                <div>
+                    <span class="dice-label">Записать бросок с реального кубика</span>
+                    <div class="dice-manual">
+                        <label><span class="dice-label">Куб</span><select id="manualDie"><option>d4</option><option>d6</option><option>d8</option><option>d10</option><option>d12</option><option selected>d20</option><option>d100</option></select></label>
+                        <label><span class="dice-label">Результат</span><input id="manualResult" type="number" min="1" max="100" placeholder="1–20"></label>
+                        <label><span class="dice-label">Подпись</span><input id="manualNote" placeholder="Например: Атлетика"></label>
+                        <button class="tbtn" type="button" onclick="saveManualRoll()">Записать</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="dice-log-head">
+                        <span class="dice-label">Журнал бросков</span>
+                        <button class="tbtn" type="button" onclick="clearDiceLog()">Очистить</button>
+                    </div>
+                    <div class="dice-log" id="diceHistory"></div>
+                </div>
+            </div>
+        </dialog>
+        <dialog class="task-dialog" id="taskDialog">
+            <div class="dice-head">
+                <h2>Тасклисты</h2>
+                <button class="dice-close" type="button" onclick="closeTasks()" aria-label="Закрыть">×</button>
+            </div>
+            <div class="task-body">
+                <div class="task-lists">
+                    <div class="task-panel">
+                        <div class="task-title"><h3>Общие задачи</h3><span class="task-count" id="generalTaskCount">0 активно</span></div>
+                        <div class="task-list" id="generalTaskList"></div>
+                        <form class="task-add" onsubmit="addTask(event, 'general')">
+                            <input id="generalTaskInput" placeholder="Новая общая задача" maxlength="200">
+                            <button class="tbtn" type="submit">Добавить</button>
+                        </form>
+                        <button class="task-clear" type="button" onclick="clearDoneTasks('general')">Очистить выполненные</button>
+                    </div>
+                    <div class="task-panel">
+                        <div class="task-title"><h3>Личные задачи</h3><span class="task-count" id="personalTaskCount">0 активно</span></div>
+                        <div class="task-list" id="personalTaskList"></div>
+                        <form class="task-add" onsubmit="addTask(event, 'personal')">
+                            <input id="personalTaskInput" placeholder="Новая личная задача" maxlength="200">
+                            <button class="tbtn" type="submit">Добавить</button>
+                        </form>
+                        <button class="task-clear" type="button" onclick="clearDoneTasks('personal')">Очистить выполненные</button>
+                    </div>
+                </div>
+            </div>
+        </dialog>
         <script>
             const KEY = 'lss-student-sheet';
+            const DICE_KEY = 'lss-dice-log';
+            const TASK_KEY = 'lss-task-list';
             const $ = s => document.querySelector(s);
             const el = id => document.getElementById(id);
             const AB = [
@@ -632,8 +757,9 @@
                     el('col' + a.col).insertAdjacentHTML('beforeend', h + '</div>');
                 });
                 el('col1').insertAdjacentHTML('beforeend', `
-<div class="blk exh"><span class="lbl">Истощение</span><div class="exh-row">${Array.from({ length: 6 }, (_, i) => `<input type="checkbox" data-k="exh${i}">`).join('')}</div></div>
-<div class="blk exh"><span class="lbl">Героическое вдохновение</span><div class="exh-row"><input type="checkbox" data-k="insp"></div></div>`);
+<div class="blk exh"><span class="lbl" id="exhLabel">Истощение 0/6</span><div class="exh-row">${Array.from({ length: 6 }, (_, i) => `<input type="checkbox" data-k="exh${i}">`).join('')}</div></div>
+<div class="blk exh"><span class="lbl">Героическое вдохновение</span><div class="exh-row"><input type="checkbox" data-k="insp"></div></div>
+<input type="hidden" id="exhApplied" data-k="exhApplied" value="0">`);
             }
 
             function buildTables() {
@@ -655,27 +781,55 @@
                 return box.checked ? pb * (box.classList.contains('expertise') ? 2 : 1) : 0;
             }
 
+            function exhaustionLevel() {
+                return document.querySelectorAll('input[type=checkbox][data-k^="exh"]:checked').length;
+            }
+
+            function setExhaustion(level, announce) {
+                const applied = parseInt(el('exhApplied').value) || 0;
+                const delta = level - applied;
+                if (delta) {
+                    const speed = $('[data-k="speed"]');
+                    speed.value = Math.max(0, (parseInt(speed.value) || 0) - 5 * delta);
+                    const init = $('[data-k="init"]');
+                    init.value = fmt((parseInt(init.value) || 0) - 2 * delta);
+                    el('exhApplied').value = String(level);
+                }
+                recalc();
+                save();
+                if (!announce) return;
+                if (level === 6) toast('Истощение 6/6 — персонаж погибает.');
+                else if (level > 0) toast('Истощение ' + level + '/6: −' + (level * 2) + ' к d20-броскам, скорость −' + (level * 5) + ' фут.');
+                else toast('Истощение снято.');
+            }
+
             function recalc() {
                 const pb = parseInt(el('profInput').value) || 2;
+                const level = exhaustionLevel();
+                const penalty = level * 2;
+                const exhLabel = el('exhLabel');
+                exhLabel.textContent = level === 6 ? 'Истощение 6/6 — смерть' : 'Истощение ' + level + '/6';
+                exhLabel.title = level ? 'Штраф −' + penalty + ' к проверкам, спасброскам и атакам; скорость −' + (level * 5) + ' фут.' + (level === 6 ? ' Персонаж погибает.' : '') : 'Нет истощения';
+                exhLabel.parentElement.classList.toggle('dead', level === 6);
                 AB.forEach(a => {
                     const score = parseInt($('[data-k="ab-' + a.id + '"]').value) || 10;
                     const m = Math.floor((score - 10) / 2);
                     $('[data-k="ab-' + a.id + '"]').closest('.ability').querySelector('.mod').textContent = fmt(m);
-                    $('[data-b-save="' + a.id + '"]').textContent = fmt(m + ($('[data-k="save-' + a.id + '"]').checked ? pb : 0));
+                    $('[data-b-save="' + a.id + '"]').textContent = fmt(m + ($('[data-k="save-' + a.id + '"]').checked ? pb : 0) - penalty);
                     a.skills.forEach(s => {
                         const box = $('[data-k="sk-' + a.id + '-' + s + '"]');
-                        $('[data-b-skill="' + a.id + '-' + s + '"]').textContent = fmt(m + skillBonus(box, pb));
+                        $('[data-b-skill="' + a.id + '-' + s + '"]').textContent = fmt(m + skillBonus(box, pb) - penalty);
                     });
                 });
                 const wisMod = Math.floor(((parseInt($('[data-k="ab-wis"]').value) || 10) - 10) / 2);
                 const perception = $('[data-k="sk-wis-Восприятие"]');
-                el('passive').value = 10 + wisMod + skillBonus(perception, pb);
+                el('passive').value = 10 + wisMod + skillBonus(perception, pb) - penalty;
                 const ability = el('spellability').value;
                 if (ability) {
                     const m = Math.floor(((parseInt($('[data-k="ab-' + ability + '"]').value) || 10) - 10) / 2);
                     el('spellMod').textContent = fmt(m);
                     el('spellDC').textContent = 8 + pb + m;
-                    el('spellAtk').textContent = fmt(pb + m);
+                    el('spellAtk').textContent = fmt(pb + m - penalty);
                 } else {
                     el('spellMod').textContent = el('spellDC').textContent = el('spellAtk').textContent = '—';
                 }
@@ -706,10 +860,15 @@
                         e.classList.toggle('expertise', data[key] === 2);
                     } else e.value = data[key];
                 });
-                recalc();
+                const boxes = [...document.querySelectorAll('input[type=checkbox][data-k^="exh"]')];
+                const level = boxes.filter(b => b.checked).length;
+                boxes.forEach((b, i) => b.checked = i < level);
+                setExhaustion(level, false);
             }
 
             let toastTimer;
+            let diceLog = [];
+            let taskData = { general: [], personal: [] };
             function toast(text) {
                 const t = el('toast');
                 t.textContent = text;
@@ -720,9 +879,150 @@
 
             function roll(id) {
                 const score = parseInt($('[data-k="ab-' + id + '"]').value) || 10;
-                const r = Math.floor(Math.random() * 20) + 1;
-                const m = Math.floor((score - 10) / 2);
-                toast('d20: ' + r + ' ' + fmt(m) + ' = ' + (r + m) + ' · ' + AB.find(a => a.id === id).n);
+                const r = rollDie(20);
+                const m = Math.floor((score - 10) / 2) - exhaustionLevel() * 2;
+                const name = AB.find(a => a.id === id).n;
+                addDiceLog({ sides:20, result:r, mod:m, total:r + m, label:name, kind:'system' });
+                toast('d20: ' + r + ' ' + fmt(m) + ' = ' + (r + m) + ' · ' + name);
+            }
+
+            function rollDie(sides) {
+                if (window.crypto && crypto.getRandomValues) {
+                    const buf = new Uint32Array(1);
+                    const limit = Math.floor(0x100000000 / sides) * sides;
+                    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+                    return buf[0] % sides + 1;
+                }
+                return Math.floor(Math.random() * sides) + 1;
+            }
+
+            function esc(text) {
+                return String(text).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+            }
+
+            function loadDiceLog() {
+                try {
+                    const data = JSON.parse(safeGet(DICE_KEY) || '[]');
+                    return Array.isArray(data) ? data : [];
+                } catch (e) { return []; }
+            }
+
+            function renderDiceLog() {
+                const list = el('diceHistory');
+                if (!diceLog.length) {
+                    list.innerHTML = '<div class="dice-empty">Пока нет бросков.</div>';
+                    return;
+                }
+                list.innerHTML = diceLog.map(r => {
+                    const sign = r.mod > 0 ? ' + ' + r.mod : r.mod < 0 ? ' − ' + Math.abs(r.mod) : '';
+                    const time = new Date(r.time).toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
+                    return `<div class="dice-entry"><span class="dice-time">${time}</span><span class="dice-kind${r.kind === 'irl' ? ' irl' : ''}">${r.kind === 'irl' ? 'ИРЛ' : 'система'}</span><span>d${Number(r.sides)}${sign} → <b>${Number(r.total)}</b>${r.label ? ' · ' + esc(r.label) : ''}</span></div>`;
+                }).join('');
+            }
+
+            function addDiceLog(entry) {
+                entry.time = Date.now();
+                diceLog.unshift(entry);
+                if (diceLog.length > 100) diceLog.length = 100;
+                safeSet(DICE_KEY, JSON.stringify(diceLog));
+                renderDiceLog();
+            }
+
+            function openDice() {
+                diceLog = loadDiceLog();
+                renderDiceLog();
+                el('diceDialog').showModal();
+            }
+
+            function closeDice() {
+                el('diceDialog').close();
+            }
+
+            function rollFromTab(sides) {
+                const result = rollDie(sides);
+                el('diceLast').innerHTML = 'd' + sides + ' → <b>' + result + '</b>';
+                addDiceLog({ sides:sides, result:result, mod:0, total:result, label:'', kind:'system' });
+            }
+
+            function saveManualRoll() {
+                const sides = parseInt(el('manualDie').value.replace('d', ''), 10);
+                const result = parseInt(el('manualResult').value, 10);
+                if (!(result >= 1 && result <= sides)) {
+                    toast('Результат должен быть от 1 до ' + sides + '.');
+                    return;
+                }
+                addDiceLog({ sides:sides, result:result, mod:0, total:result, label:el('manualNote').value.trim(), kind:'irl' });
+                el('manualResult').value = '';
+                el('manualNote').value = '';
+                el('manualResult').focus();
+            }
+
+            function clearDiceLog() {
+                if (!diceLog.length) return;
+                diceLog = [];
+                safeSet(DICE_KEY, '[]');
+                renderDiceLog();
+            }
+
+            function loadTasks() {
+                try {
+                    const data = JSON.parse(safeGet(TASK_KEY) || '{}');
+                    return { general:Array.isArray(data.general) ? data.general : [], personal:Array.isArray(data.personal) ? data.personal : [] };
+                } catch (e) { return { general:[], personal:[] }; }
+            }
+
+            function saveTasks() {
+                safeSet(TASK_KEY, JSON.stringify(taskData));
+            }
+
+            function renderTasks() {
+                ['general', 'personal'].forEach(kind => {
+                    const items = taskData[kind];
+                    el(kind + 'TaskList').innerHTML = items.length ? items.map(t => `<div class="task-item${t.done ? ' done' : ''}"><label><input type="checkbox"${t.done ? ' checked' : ''} onchange="toggleTask('${kind}','${t.id}')"><span>${esc(t.text)}</span></label><button class="task-del" type="button" onclick="removeTask('${kind}','${t.id}')" title="Удалить">×</button></div>`).join('') : '<div class="task-empty">Пока пусто</div>';
+                    el(kind + 'TaskCount').textContent = items.filter(t => !t.done).length + ' активно';
+                });
+            }
+
+            function openTasks() {
+                taskData = loadTasks();
+                renderTasks();
+                el('taskDialog').showModal();
+            }
+
+            function closeTasks() {
+                el('taskDialog').close();
+            }
+
+            function addTask(event, kind) {
+                event.preventDefault();
+                const input = el(kind + 'TaskInput');
+                const text = input.value.trim();
+                if (!text) return;
+                taskData[kind].push({ id:Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text:text, done:false });
+                input.value = '';
+                saveTasks();
+                renderTasks();
+                input.focus();
+            }
+
+            function toggleTask(kind, id) {
+                const item = taskData[kind].find(t => t.id === id);
+                if (!item) return;
+                item.done = !item.done;
+                saveTasks();
+                renderTasks();
+            }
+
+            function removeTask(kind, id) {
+                taskData[kind] = taskData[kind].filter(t => t.id !== id);
+                saveTasks();
+                renderTasks();
+            }
+
+            function clearDoneTasks(kind) {
+                taskData[kind] = taskData[kind].filter(t => !t.done);
+                saveTasks();
+                renderTasks();
             }
 
             function editEffects() {
@@ -756,16 +1056,34 @@
                 recalc();
                 save();
             });
+            document.addEventListener('click', e => {
+                const box = e.target.closest('input[type=checkbox][data-k^="exh"]');
+                if (!box) return;
+                const boxes = [...document.querySelectorAll('input[type=checkbox][data-k^="exh"]')];
+                const level = boxes.indexOf(box) + (box.checked ? 1 : 0);
+                boxes.forEach((b, i) => b.checked = i < level);
+                setExhaustion(level, true);
+            });
             el('shieldCb').addEventListener('change', () => {
                 const ac = el('acInput');
                 ac.value = Math.max(0, (parseInt(ac.value) || 0) + (el('shieldCb').checked ? 2 : -2));
                 save();
+            });
+            el('diceDialog').addEventListener('click', e => {
+                if (e.target === el('diceDialog')) closeDice();
+            });
+            el('taskDialog').addEventListener('click', e => {
+                if (e.target === el('taskDialog')) closeTasks();
             });
 
             buildAbilities();
             buildTables();
             buildNotes();
             load();
+            diceLog = loadDiceLog();
+            renderDiceLog();
+            taskData = loadTasks();
+            renderTasks();
         </script>
     </body>
 </html>
