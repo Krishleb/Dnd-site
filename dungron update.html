@@ -130,6 +130,7 @@
             .void-slider::-moz-range-thumb { width:12px; height:24px; border:1px solid #000; border-radius:3px; background:#d9d9dc; }
             .void-loc { display:block; margin-top:8px; }
             .void-loc .lbl { margin-bottom:2px; }
+            .void-loc textarea { min-height:84px; padding:6px 7px; line-height:17px; resize:vertical; }
 
             /* таблицы */
             .tbl { width:100%; border-collapse:collapse; table-layout:fixed; }
@@ -310,6 +311,7 @@
                 .void-slider::-webkit-slider-thumb { width:18px; height:32px; }
                 .void-slider::-moz-range-thumb { width:18px; height:32px; }
                 .void-loc .lbl { font-size:11px; }
+                .void-loc textarea { min-height:120px; padding:8px; line-height:20px; }
 
                 /* мини-сетка и таблицы */
                 .mini-grid .lbl { font-size:10px; }
@@ -366,6 +368,7 @@
                 .sheet,.sheet * { color:#111 !important; border-color:#999 !important; }
                 .sheet .blk,.sheet input,.sheet textarea,.sheet select,.sheet .avatar-box { background:#fff !important; }
                 .sheet textarea { background-image:none !important; }
+                .void-loc textarea { height:84px; min-height:84px; padding:6px 7px; line-height:17px; resize:none; }
                 .void-slider { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
                 .tbl-scroll { overflow:visible; }
                 .weapons-wrap .tbl, #spellTable, .slots { min-width:0; }
@@ -526,8 +529,8 @@
                     </div>
                     <input class="void-slider" type="range" min="0" max="100" step="1" value="0" data-k="void" id="voidRange">
                     <label class="void-loc">
-                        <span class="lbl">Где расположено заражение</span>
-                        <input class="inp" data-k="voidLoc" autocomplete="off" placeholder="Рука, нога, плечо и т.д.">
+                        <span class="lbl">Как выглядит заражение</span>
+                        <textarea class="inp" data-k="voidLoc" rows="4" spellcheck="false" placeholder="Опишите, как оно выглядит на персонаже: пятна, прожилки, свечение…"></textarea>
                     </label>
                 </div>
             </section>
